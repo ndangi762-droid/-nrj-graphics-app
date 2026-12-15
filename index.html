@@ -290,11 +290,21 @@ body:before,body:after{display:none!important}
   </div>
 </div>
 <div class="nrjServicesGrid nrjFlexOnly">
-  <article class="nrjServiceTile nrjServiceGroup"><div class="nrjServiceVisual v1"><span>▤</span><b>FLEX</b></div><h3>Flex Printing</h3><ul><li>Star Flex</li><li>Normal Flex</li><li>Black Back Flex</li><li>Backlit Flex</li><li>Mesh Flex</li></ul><a class="nrjServiceLink" href="https://wa.me/918690996080?text=Hi%20NRJ%20Graphics%2C%20I%20want%20to%20enquire%20about%20Flex%20Printing." target="_blank" rel="noopener">Enquire on WhatsApp →</a></article>
-  <article class="nrjServiceTile nrjServiceGroup"><div class="nrjServiceVisual v2"><span>▧</span><b>VINYL</b></div><h3>Vinyl Printing</h3><ul><li>Matt Vinyl</li><li>Gloss Vinyl</li><li>Black Back Vinyl</li><li>One Way Vision</li><li>Frosted Vinyl</li><li>Transparent Vinyl</li><li>Reflective Vinyl</li></ul><a class="nrjServiceLink" href="https://wa.me/918690996080?text=Hi%20NRJ%20Graphics%2C%20I%20want%20to%20enquire%20about%20Vinyl%20Printing." target="_blank" rel="noopener">Enquire on WhatsApp →</a></article>
-  <article class="nrjServiceTile nrjServiceGroup"><div class="nrjServiceVisual v3"><span>▣</span><b>SUNBOARD</b></div><h3>Sunboard Printing</h3><ul><li>3 MM Sunboard</li><li>5 MM Sunboard</li></ul><a class="nrjServiceLink" href="https://wa.me/918690996080?text=Hi%20NRJ%20Graphics%2C%20I%20want%20to%20enquire%20about%20Sunboard%20Printing." target="_blank" rel="noopener">Enquire on WhatsApp →</a></article>
-</div></div>
-</section>
+  <article class="nrjServiceTile nrjServiceGroup" role="button" tabindex="0" onclick="openNRJPrintingPopup()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openNRJPrintingPopup()}"><div class="nrjServiceVisual v1"><span>▤</span><b>FLEX</b></div><h3>Flex Printing</h3><p>Star Flex, Normal Flex, Black Back Flex & more</p><span class="nrjServiceLink">View all printing services →</span></article>
+  <article class="nrjServiceTile nrjServiceGroup" role="button" tabindex="0" onclick="openNRJPrintingPopup()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openNRJPrintingPopup()}"><div class="nrjServiceVisual v2"><span>▧</span><b>VINYL</b></div><h3>Vinyl Printing</h3><p>Matt, Gloss, One Way Vision, Frosted & more</p><span class="nrjServiceLink">View all printing services →</span></article>
+  <article class="nrjServiceTile nrjServiceGroup" role="button" tabindex="0" onclick="openNRJPrintingPopup()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openNRJPrintingPopup()}"><div class="nrjServiceVisual v3"><span>▣</span><b>SUNBOARD</b></div><h3>Sunboard Printing</h3><p>3 MM and 5 MM Sunboard</p><span class="nrjServiceLink">View all printing services →</span></article>
+</div>
+<div class="nrjPrintingModal" id="nrjPrintingModal" aria-hidden="true" onclick="if(event.target===this)closeNRJPrintingPopup()">
+ <div class="nrjPrintingBox" role="dialog" aria-modal="true" aria-labelledby="nrjPrintingTitle">
+  <button class="nrjPrintingClose" onclick="closeNRJPrintingPopup()" aria-label="Close">×</button>
+  <div class="nrjPrintingHead"><span>NRJ GRAPHICS • PRINTING CATALOGUE</span><h2 id="nrjPrintingTitle">Printing Services</h2><p>Select a category to view all available materials.</p></div>
+  <div class="nrjPrintingCategories">
+   <section class="nrjPrintingCategory"><div class="nrjPrintingIcon">▤</div><h3>Flex Printing</h3><ul><li>Star Flex</li><li>Normal Flex</li><li>Black Back Flex</li><li>Backlit Flex</li><li>Mesh Flex</li></ul><a target="_blank" rel="noopener" href="https://wa.me/918690996080?text=Hi%20NRJ%20Graphics%2C%20I%20want%20to%20enquire%20about%20Flex%20Printing.">Enquire on WhatsApp →</a></section>
+   <section class="nrjPrintingCategory"><div class="nrjPrintingIcon">▧</div><h3>Vinyl Printing</h3><ul><li>Matt Vinyl</li><li>Gloss Vinyl</li><li>Black Back Vinyl</li><li>One Way Vision</li><li>Frosted Vinyl</li><li>Transparent Vinyl</li><li>Reflective Vinyl</li></ul><a target="_blank" rel="noopener" href="https://wa.me/918690996080?text=Hi%20NRJ%20Graphics%2C%20I%20want%20to%20enquire%20about%20Vinyl%20Printing.">Enquire on WhatsApp →</a></section>
+   <section class="nrjPrintingCategory"><div class="nrjPrintingIcon">▣</div><h3>Sunboard Printing</h3><ul><li>3 MM Sunboard</li><li>5 MM Sunboard</li></ul><a target="_blank" rel="noopener" href="https://wa.me/918690996080?text=Hi%20NRJ%20Graphics%2C%20I%20want%20to%20enquire%20about%20Sunboard%20Printing.">Enquire on WhatsApp →</a></section>
+  </div>
+ </div>
+</div>
 <style>
 .nrjServicesSection{padding-top:64px!important;padding-bottom:72px!important;background:#080a0b!important}
 .nrjServicesHead{display:flex;align-items:end;justify-content:space-between;margin-bottom:30px}
@@ -1040,7 +1050,36 @@ function printNRJQuote(){
 #stickerModal .nrjStickerEnquire:hover{background:#ffd21a;color:#111}
 @media(max-width:850px){#letterheadModal .catalogGrid{grid-template-columns:repeat(2,1fr)!important}}
 @media(max-width:600px){#letterheadModal .catalogGrid,#stickerModal .nrjStickerHome{grid-template-columns:1fr!important}#letterheadModal .vcModalHead h2,#envelopeCardsModal .vcModalHead h2,#stickerModal .vcModalHead h2{font-size:26px}}
-</style></body></html>`);w.document.close();w.focus();setTimeout(()=>w.print(),400);
+</style>
+<style>
+.nrjServiceGroup{cursor:pointer!important}
+.nrjServiceGroup:focus-visible{outline:3px solid #1685e8;outline-offset:4px}
+.nrjServiceGroup ul{display:none!important}
+.nrjServiceGroup p{margin:12px 4px!important;color:#aeb7bb!important;font-size:14px!important;line-height:1.5}
+.nrjPrintingModal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);padding:24px;overflow:auto;align-items:center;justify-content:center}
+.nrjPrintingModal.open{display:flex}
+.nrjPrintingBox{position:relative;width:min(1050px,100%);max-height:92vh;overflow:auto;background:#f8fafc;color:#101828;border:1px solid #dce3ea;border-radius:22px;box-shadow:0 30px 100px #0008}
+.nrjPrintingClose{position:sticky;float:right;top:12px;margin:12px 12px 0 0;width:40px;height:40px;border-radius:12px;background:#e9eef4;color:#111827;font-size:26px;z-index:2}
+.nrjPrintingHead{padding:34px 34px 18px}
+.nrjPrintingHead span{font-size:11px;letter-spacing:2px;font-weight:900;color:#1675c8}
+.nrjPrintingHead h2{font-size:36px;margin:9px 0;color:#101828}
+.nrjPrintingHead p{margin:0;color:#667085}
+.nrjPrintingCategories{padding:10px 34px 34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.nrjPrintingCategory{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px;box-shadow:0 8px 24px #1018280a}
+.nrjPrintingIcon{width:46px;height:46px;border-radius:13px;background:#e8f2ff;color:#126fc0;display:grid;place-items:center;font-size:25px}
+.nrjPrintingCategory h3{font-size:20px;color:#101828;margin:16px 0 12px}
+.nrjPrintingCategory ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.nrjPrintingCategory li{padding:9px 11px;border:1px solid #edf0f4;border-radius:9px;background:#f8fafc;color:#344054;font-size:14px}
+.nrjPrintingCategory a{display:inline-block;color:#126fc0;font-size:14px;font-weight:800;text-decoration:none}
+@media(max-width:760px){.nrjPrintingModal{padding:12px;align-items:flex-start}.nrjPrintingBox{max-height:none;margin:12px 0}.nrjPrintingHead{padding:26px 20px 14px}.nrjPrintingHead h2{font-size:29px}.nrjPrintingCategories{grid-template-columns:1fr;padding:10px 20px 22px}}
+</style>
+<script>
+function openNRJPrintingPopup(){var m=document.getElementById('nrjPrintingModal');if(!m)return;m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function closeNRJPrintingPopup(){var m=document.getElementById('nrjPrintingModal');if(!m)return;m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeNRJPrintingPopup()});
+</script>
+
+</body></html>`);w.document.close();w.focus();setTimeout(()=>w.print(),400);
 }
 function shareQuoteWhatsApp(){
  const id=(document.getElementById("nrjQuoteId").value||"").trim().toUpperCase();
