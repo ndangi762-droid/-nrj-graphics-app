@@ -1270,7 +1270,7 @@ body.nrjPageMode .hero.nrjActivePage{display:grid!important}
 (function(){
  function activate(el,on){if(!el)return;el.classList.toggle("nrjActivePage",on);el.classList.toggle("nrjHiddenPage",!on);}
  function pageSections(){
-   return Array.from(document.querySelectorAll("body > section.section"));
+   return Array.from(document.querySelectorAll("body section.section"));
  }
  window.nrjGoPage=function(page){
    pageSections().forEach(function(s){activate(s,false);});
@@ -1322,6 +1322,14 @@ body.nrjPageMode .hero.nrjActivePage{display:grid!important}
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
  else init();
+ // Re-apply page visibility when dynamically created sections are inserted.
+ var pageObserver=new MutationObserver(function(records){
+   if(!records.some(function(record){return record.addedNodes.length>0;}))return;
+   var page=(location.hash||"").slice(1);
+   if(["home","services","track","contact"].indexOf(page)<0)page="home";
+   window.nrjGoPage(page);
+ });
+ pageObserver.observe(document.body,{childList:true});
 })();
 </script>
 <style>
